@@ -1,0 +1,119 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.hidden {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* PAGE */
+.page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7f9fc, #e7ecf3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    font-family: Inter, sans-serif;
+}
+
+.box {
+    width: 750px;
+}
+
+.title {
+    color: #444;
+    margin-bottom: 25px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* GRID */
+.form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.label {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.35s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+.label:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* SELECTED */
+.input:checked + .label {
+    border-color: #4b8df8;
+    box-shadow: 0 10px 28px rgba(75, 141, 248, 0.25);
+}
+
+/* CIRCLE CHECK */
+.circle {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #bbb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    transition: 0.3s;
+}
+
+.label:hover .circle {
+    transform: scale(1);
+}
+
+.input:checked + .label .circle {
+    background: #4b8df8;
+    border-color: #4b8df8;
+    transform: scale(1);
+}
+
+.circle__icon {
+    color: white;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.input:checked + .label .circle__icon {
+    opacity: 1;
+}
+
+/* ICON */
+.icon {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 12px;
+    min-height: 55px; /* <-- FIX */
+    line-height: 1;
+}
+
+
+/* NAME */
+.name {
+    font-size: 18px;
+    text-transform: capitalize;
+    font-weight: 500;
+}
